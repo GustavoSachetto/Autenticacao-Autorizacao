@@ -1,4 +1,4 @@
-package com.sachetto.autenticacao.dto.auth;
+package com.sachetto.autenticacao.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import java.util.Map;

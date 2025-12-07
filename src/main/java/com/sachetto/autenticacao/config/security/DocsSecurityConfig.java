@@ -13,7 +13,7 @@ public class DocsSecurityConfig {
 
   @Bean
   public SecurityFilterChain docsEndpoints(HttpSecurity http, CorsConfigurationSource corsConfigurationSource) throws Exception {
-    http.securityMatcher("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html")
+    http.securityMatcher("/api/v3/api-docs/**", "/api/swagger-ui/**", "/api/swagger-ui.html")
         .csrf(csrf -> csrf.disable())
         .cors(cors -> cors.configurationSource(corsConfigurationSource))
         .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());

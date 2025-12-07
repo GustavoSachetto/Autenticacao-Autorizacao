@@ -1,10 +1,10 @@
 package com.sachetto.autenticacao.controller.auth;
 
+import com.sachetto.autenticacao.dto.ErrorResponseDto;
 import com.sachetto.autenticacao.dto.auth.AccessTokenResponseDto;
 import com.sachetto.autenticacao.dto.auth.ClientContextDto;
 import com.sachetto.autenticacao.dto.auth.CompletePasswordResetRequestDto;
 import com.sachetto.autenticacao.dto.auth.CompleteRegistrationRequestDto;
-import com.sachetto.autenticacao.dto.auth.ErrorResponseDto;
 import com.sachetto.autenticacao.dto.auth.LoginChallengeRequestDto;
 import com.sachetto.autenticacao.dto.auth.LoginRequestDto;
 import com.sachetto.autenticacao.dto.auth.LoginResponseDto;
@@ -54,7 +54,7 @@ public class AuthController {
   @Operation(summary = "Inicia login", description = "Envia acesso e senha para iniciar o fluxo com código de autorização e challenge token")
   @ApiResponses({
       @ApiResponse(responseCode = "200", description = "Challenge emitido", content = @Content(schema = @Schema(implementation = LoginResponseDto.class))),
-      @ApiResponse(responseCode = "401", description = "Falha de autenticação", content = @Content(schema = @Schema(implementation = com.sachetto.autenticacao.dto.auth.ErrorResponseDto.class)))
+      @ApiResponse(responseCode = "401", description = "Falha de autenticação", content = @Content(schema = @Schema(implementation = com.sachetto.autenticacao.dto.ErrorResponseDto.class)))
   })
   public ResponseEntity<LoginResponseDto> login(@Valid @RequestBody LoginRequestDto request) {
     LoginResponseDto response = authService.login(request);
@@ -109,7 +109,7 @@ public class AuthController {
   @Operation(summary = "Completa login", description = "Valida authorization code e challenge token, emite access e refresh tokens")
   @ApiResponses({
       @ApiResponse(responseCode = "200", description = "Tokens emitidos", content = @Content(schema = @Schema(implementation = AccessTokenResponseDto.class))),
-      @ApiResponse(responseCode = "401", description = "Falha de autenticação", content = @Content(schema = @Schema(implementation = com.sachetto.autenticacao.dto.auth.ErrorResponseDto.class)))
+      @ApiResponse(responseCode = "401", description = "Falha de autenticação", content = @Content(schema = @Schema(implementation = com.sachetto.autenticacao.dto.ErrorResponseDto.class)))
   })
   public ResponseEntity<AccessTokenResponseDto> completeLogin(HttpServletRequest httpRequest, @Valid @RequestBody LoginChallengeRequestDto request) {
     ClientContextDto ctxDto = clientInfoService.extract(httpRequest);
@@ -132,7 +132,7 @@ public class AuthController {
   @Operation(summary = "Renova tokens", description = "Gera novo access e refresh token usando refresh token válido")
   @ApiResponses({
       @ApiResponse(responseCode = "200", description = "Tokens renovados", content = @Content(schema = @Schema(implementation = AccessTokenResponseDto.class))),
-      @ApiResponse(responseCode = "401", description = "Falha de autenticação", content = @Content(schema = @Schema(implementation = com.sachetto.autenticacao.dto.auth.ErrorResponseDto.class)))
+      @ApiResponse(responseCode = "401", description = "Falha de autenticação", content = @Content(schema = @Schema(implementation = com.sachetto.autenticacao.dto.ErrorResponseDto.class)))
   })
   public ResponseEntity<AccessTokenResponseDto> refresh(
       @Parameter(name = "Authorization", description = "Bearer <jwt>", in = ParameterIn.HEADER) @RequestHeader(value = "Authorization", required = false) String authorization,
@@ -159,7 +159,7 @@ public class AuthController {
   @Operation(summary = "Logout", description = "Revoga o access token atual e o refresh token do cookie, encerrando a sessão")
   @ApiResponses({
       @ApiResponse(responseCode = "204", description = "Sessão encerrada"),
-      @ApiResponse(responseCode = "400", description = "Erro no logout", content = @Content(schema = @Schema(implementation = com.sachetto.autenticacao.dto.auth.ErrorResponseDto.class)))
+      @ApiResponse(responseCode = "400", description = "Erro no logout", content = @Content(schema = @Schema(implementation = com.sachetto.autenticacao.dto.ErrorResponseDto.class)))
   })
   public ResponseEntity<Void> logout(
       @Parameter(name = "Authorization", description = "Bearer <jwt>", in = ParameterIn.HEADER) @RequestHeader(value = "Authorization", required = false) String authorization,

@@ -1,4 +1,4 @@
-package com.sachetto.autenticacao.exception.auth;
+package com.sachetto.autenticacao.exception;
 
 @SuppressWarnings("serial")
 public class UserBlockedException extends RuntimeException {

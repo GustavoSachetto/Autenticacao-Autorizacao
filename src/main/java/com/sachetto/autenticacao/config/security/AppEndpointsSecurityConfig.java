@@ -16,7 +16,7 @@ public class AppEndpointsSecurityConfig {
 
   @Bean
   public SecurityFilterChain applicationEndpoints(HttpSecurity http, JwtAuthenticationFilter jwtAuthenticationFilter, CorsConfigurationSource corsConfigurationSource) throws Exception {
-    http.securityMatcher("/**")
+    http.securityMatcher("/api/**")
         .csrf(csrf -> csrf.disable())
         .cors(cors -> cors.configurationSource(corsConfigurationSource))
         .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())

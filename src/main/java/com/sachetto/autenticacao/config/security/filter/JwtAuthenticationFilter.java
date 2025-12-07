@@ -1,7 +1,7 @@
 package com.sachetto.autenticacao.config.security.filter;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.sachetto.autenticacao.dto.auth.ErrorResponseDto;
+import com.sachetto.autenticacao.dto.ErrorResponseDto;
 import com.sachetto.autenticacao.entity.auth.UsuarioLogin;
 import com.sachetto.autenticacao.repository.auth.RevokedAccessTokenRepository;
 import com.sachetto.autenticacao.repository.auth.UsuarioLoginRepository;
