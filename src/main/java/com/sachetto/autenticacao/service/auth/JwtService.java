@@ -47,12 +47,6 @@ public class JwtService {
         .compact();
   }
 
-  private String generateRandomId() {
-    byte[] bytes = new byte[16];
-    secureRandom.nextBytes(bytes);
-    return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
-  }
-
   public boolean isTokenExpired(String jwt) {
     try {
       Key key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
@@ -76,5 +70,11 @@ public class JwtService {
     } catch (ExpiredJwtException ex) {
       return ex.getClaims();
     }
+  }
+
+  private String generateRandomId() {
+    byte[] bytes = new byte[16];
+    secureRandom.nextBytes(bytes);
+    return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
   }
 }
