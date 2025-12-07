@@ -1,13 +1,14 @@
 package com.sachetto.autenticacao.controller;
 
-import com.sachetto.autenticacao.dto.ErrorResponseDto;
-import com.sachetto.autenticacao.exception.AuthenticationFailedException;
-import com.sachetto.autenticacao.exception.UserBlockedException;
-import com.sachetto.autenticacao.exception.PasswordRecoveryRequiredException;
-import com.sachetto.autenticacao.exception.LogoutFailedException;
-import com.sachetto.autenticacao.exception.RegistrationTokenInvalidException;
-import com.sachetto.autenticacao.exception.RegistrationAcessoAlreadyExistsException;
-import com.sachetto.autenticacao.exception.PasswordResetTokenInvalidException;
+import com.sachetto.autenticacao.dto.auth.ErrorResponseDto;
+import com.sachetto.autenticacao.exception.auth.AuthenticationFailedException;
+import com.sachetto.autenticacao.exception.auth.LogoutFailedException;
+import com.sachetto.autenticacao.exception.auth.PasswordRecoveryRequiredException;
+import com.sachetto.autenticacao.exception.auth.PasswordResetTokenInvalidException;
+import com.sachetto.autenticacao.exception.auth.RegistrationAcessoAlreadyExistsException;
+import com.sachetto.autenticacao.exception.auth.RegistrationTokenInvalidException;
+import com.sachetto.autenticacao.exception.auth.UserBlockedException;
+
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;

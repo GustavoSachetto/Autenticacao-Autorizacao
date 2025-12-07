@@ -1,8 +1,9 @@
 package com.sachetto.autenticacao.converter;
 
-import com.sachetto.autenticacao.dto.SelfRegisterRequestDto;
+import com.sachetto.autenticacao.dto.auth.SelfRegisterRequestDto;
 import com.sachetto.autenticacao.entity.Usuario;
-import com.sachetto.autenticacao.entity.Perfil;
+import com.sachetto.autenticacao.entity.auth.Perfil;
+
 import java.util.Set;
 import org.springframework.stereotype.Component;
 

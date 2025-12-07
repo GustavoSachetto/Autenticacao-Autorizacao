@@ -1,11 +1,12 @@
 package com.sachetto.autenticacao.validation;
 
-import com.sachetto.autenticacao.repository.UsuarioLoginRepository;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Component;
+
+import com.sachetto.autenticacao.repository.auth.UsuarioLoginRepository;
 
 @Component
 @RequiredArgsConstructor

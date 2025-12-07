@@ -1,9 +1,10 @@
 package com.sachetto.autenticacao.service;
 
-import com.sachetto.autenticacao.dto.AuthorizationCodeEmailDto;
-import com.sachetto.autenticacao.dto.RegistrationTokenEmailDto;
-import com.sachetto.autenticacao.dto.PasswordResetEmailDto;
 import org.springframework.stereotype.Service;
+
+import com.sachetto.autenticacao.dto.auth.AuthorizationCodeEmailDto;
+import com.sachetto.autenticacao.dto.auth.PasswordResetEmailDto;
+import com.sachetto.autenticacao.dto.auth.RegistrationTokenEmailDto;
 
 @Service
 public class DefaultEmailService implements EmailService {

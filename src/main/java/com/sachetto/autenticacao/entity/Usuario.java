@@ -12,6 +12,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import java.util.Set;
+
+import com.sachetto.autenticacao.entity.auth.Perfil;
+
 import java.time.Instant;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
