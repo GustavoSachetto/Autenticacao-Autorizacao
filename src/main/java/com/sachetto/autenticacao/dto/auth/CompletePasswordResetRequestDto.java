@@ -1,6 +1,7 @@
 package com.sachetto.autenticacao.dto.auth;
 
 import jakarta.validation.constraints.NotBlank;
+import com.sachetto.autenticacao.validation.SecurePassword;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,6 +16,6 @@ public class CompletePasswordResetRequestDto {
   private String token;
 
   @NotBlank(message = "{validation.password.required}")
+  @SecurePassword
   private String senha;
 }
-

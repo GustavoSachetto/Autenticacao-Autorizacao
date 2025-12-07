@@ -186,7 +186,6 @@ public class AuthService {
 
     log.info("Autocadastro iniciado userId={} acesso={}", usuario.getId(), request.getAcesso());
     return SelfRegisterResponseDto.builder()
-        .usuarioId(usuario.getId())
         .message("Autocadastro iniciado. Verifique seu email para concluir.")
         .build();
   }
@@ -299,17 +298,6 @@ public class AuthService {
     return tokenPairConverter.toDto(accessToken, refreshTokenStr);
   }
 
-  private void burnTokens(ChallengeToken challengeToken, AuthorizationCode authorizationCode) {
-    if (challengeToken != null && !challengeToken.isConsumed()) {
-      challengeToken.setConsumed(true);
-      challengeTokenRepository.save(challengeToken);
-    }
-    if (authorizationCode != null && !authorizationCode.isConsumed()) {
-      authorizationCode.setConsumed(true);
-      authorizationCodeRepository.save(authorizationCode);
-    }
-  }
-
   @Transactional
   public RefreshResultDto refresh(String bearerAccessToken, String refreshToken, ClientContextDto clientContextDto) {
     String jwt = parseBearerToken(bearerAccessToken);
@@ -317,7 +305,28 @@ public class AuthService {
     if (jwt == null) throw new AuthenticationFailedException();
     Claims claims = jwtService.parseClaimsAllowExpired(jwt);
     String jti = claims.getId();
-    if (jti != null && revokedAccessTokenRepository.existsByJti(jti)) throw new AuthenticationFailedException();
+    
+    if (jti != null) {
+      var revoked = revokedAccessTokenRepository.findByJti(jti);
+      if (revoked.isPresent()) {
+        log.warn("Refresh tentado com access token já revogado userId={}", revoked.get().getUsuario().getId());
+        throw new AuthenticationFailedException();
+      } else {
+        try {
+          String acesso = claims.get("acesso", String.class);
+          UsuarioLogin usuario = usuarioLoginRepository.findByAcesso(acesso).orElseThrow(AuthenticationFailedException::new);
+
+          if (!jwtService.isTokenExpired(jwt)) {
+            RevokedAccessToken entity = revokedAccessTokenConverter.toEntity(jti, claims.getExpiration().toInstant(), usuario);
+            revokedAccessTokenRepository.save(entity);
+            log.info("Access token revogado durante refresh userId={} jti={}", usuario.getId(), jti);
+          }
+        } catch (RuntimeException ex) {
+          log.error("Falha ao revogar access token durante refresh", ex);
+          throw new AuthenticationFailedException();
+        }
+      }
+    }
 
     RefreshToken current = refreshTokenRepository.findByToken(refreshToken)
         .orElseThrow(AuthenticationFailedException::new);
@@ -383,6 +392,17 @@ public class AuthService {
     } catch (RuntimeException ex) {
       log.error("Falha ao revogar refresh token no logout", ex);
       throw new LogoutFailedException();
+    }
+  }
+
+  private void burnTokens(ChallengeToken challengeToken, AuthorizationCode authorizationCode) {
+    if (challengeToken != null && !challengeToken.isConsumed()) {
+      challengeToken.setConsumed(true);
+      challengeTokenRepository.save(challengeToken);
+    }
+    if (authorizationCode != null && !authorizationCode.isConsumed()) {
+      authorizationCode.setConsumed(true);
+      authorizationCodeRepository.save(authorizationCode);
     }
   }
 

@@ -10,7 +10,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class SelfRegisterResponseDto {
-  private Long usuarioId;
   private String message;
 }
 
