@@ -1,0 +1,16 @@
+package com.sachetto.autenticacao.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class RefreshResultDto {
+  private String accessToken;
+  private String refreshToken;
+  private long refreshTtlSeconds;
+}
