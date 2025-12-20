@@ -17,40 +17,16 @@ Um serviço de autenticação moderno e robusto com login em duas etapas (códig
 - PostgreSQL (produção) e H2 (testes)
 - Lombok
 
-## Configuração
-Arquivo `src/main/resources/application.properties`:
-- `server.servlet.context-path=/api`
-- JWT: `security.jwt.secret=${JWT_SECRET}`
-- Banco: `spring.datasource.url=${DB_URL}`, `spring.datasource.username=${DB_USER}`, `spring.datasource.password=${DB_PASSWORD}`
-- Expirações: `auth.challenge.expires-minutes`, `auth.access.expires-minutes`, `auth.refresh.expires-days`, `auth.register.expires-minutes`, `auth.password_reset.expires-minutes`
-- CORS: `security.cors.*`
-
-Defina as variáveis de ambiente:
-- `JWT_SECRET`
-- `DB_URL` (ex.: `jdbc:postgresql://localhost:5432/autenticacao`)
-- `DB_USER`
-- `DB_PASSWORD`
-
-## Como Rodar
-1. Pré-requisitos: `Java 21`, `Maven` e um banco PostgreSQL disponível.
-2. Instale dependências e suba a aplicação:
-   - `mvn spring-boot:run`
-   - ou
-   - `mvn clean package` e `java -jar target/autenticacao-0.0.1-SNAPSHOT.jar`
-3. Documentação interativa:
-   - Swagger UI: `http://localhost:8080/api/swagger-ui.html`
-   - OpenAPI JSON: `http://localhost:8080/api/v3/api-docs`
-
 ## Endpoints Principais
-Contexto base: `/api`
-- `POST /auth/login` — inicia login, retorna `challengeToken` e envia `authorizationCode` por e-mail.
-- `POST /auth/login/complete` — conclui login com `challengeToken` + `authorizationCode`, retorna `accessToken` e seta cookie `refreshToken` (`HttpOnly`, `Secure`, `SameSite=Strict`).
-- `POST /auth/login/refresh` — renova tokens usando `Authorization: Bearer <jwt>` + cookie `refreshToken`.
-- `POST /auth/logout` — revoga o `access token` e o `refresh token` do cookie.
-- `POST /auth/register` — autocadastro com e-mail e nome.
-- `POST /auth/register/complete` — conclusão de cadastro com `token` + nova `senha`.
-- `POST /auth/password/reset` — solicita e-mail com token para reset.
-- `POST /auth/password/reset/complete` — redefine a senha com `token`.
+Contexto base: /api
+- POST /auth/login — inicia login, retorna `challengeToken` e envia `authorizationCode` por e-mail.
+- POST /auth/login/complete — conclui login com `challengeToken` + `authorizationCode`, retorna `accessToken` e seta cookie `refreshToken` (`HttpOnly`, `Secure`, `SameSite=Strict`).
+- POST /auth/login/refresh — renova tokens usando `Authorization: Bearer <jwt>` + cookie `refreshToken`.
+- POST /auth/logout — revoga o `access token` e o `refresh token` do cookie.
+- POST /auth/register — autocadastro com e-mail e nome.
+- POST /auth/register/complete — conclusão de cadastro com `token` + nova `senha`.
+- POST /auth/password/reset — solicita e-mail com token para reset.
+- POST /auth/password/reset/complete — redefine a senha com `token`.
 
 ## Fluxo de Autenticação (rápido)
 1) Iniciar login
