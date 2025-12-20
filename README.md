@@ -19,14 +19,14 @@ Um serviço de autenticação moderno e robusto com login em duas etapas (códig
 
 ## Endpoints Principais
 Contexto base: /api
-- POST /auth/login — inicia login, retorna `challengeToken` e envia `authorizationCode` por e-mail.
-- POST /auth/login/complete — conclui login com `challengeToken` + `authorizationCode`, retorna `accessToken` e seta cookie `refreshToken` (`HttpOnly`, `Secure`, `SameSite=Strict`).
-- POST /auth/login/refresh — renova tokens usando `Authorization: Bearer <jwt>` + cookie `refreshToken`.
-- POST /auth/logout — revoga o `access token` e o `refresh token` do cookie.
-- POST /auth/register — autocadastro com e-mail e nome.
-- POST /auth/register/complete — conclusão de cadastro com `token` + nova `senha`.
-- POST /auth/password/reset — solicita e-mail com token para reset.
-- POST /auth/password/reset/complete — redefine a senha com `token`.
+- **POST /auth/login** — inicia login, retorna `challengeToken` e envia `authorizationCode` por e-mail.
+- **POST /auth/login/complete** — conclui login com `challengeToken` + `authorizationCode`, retorna `accessToken` e seta cookie `refreshToken` (`HttpOnly`, `Secure`, `SameSite=Strict`).
+- **POST /auth/login/refresh** — renova tokens usando `Authorization: Bearer <jwt>` + cookie `refreshToken`.
+- **POST /auth/logout** — revoga o `access token` e o `refresh token` do cookie.
+- **POST /auth/register** — autocadastro com e-mail e nome.
+- **POST /auth/register/complete** — conclusão de cadastro com `token` + nova `senha`.
+- **POST /auth/password/reset** — solicita e-mail com token para reset.
+- **POST /auth/password/reset/complete** — redefine a senha com `token`.
 
 ## Fluxo de Autenticação (rápido)
 1) Iniciar login
