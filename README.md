@@ -3,8 +3,8 @@
 Um serviço de autenticação moderno e robusto com login em duas etapas (código de autorização por e-mail + challenge token), emissão de `access token` (JWT) e `refresh token`, autocadastro, reset de senha e logout seguro.
 
 ## Visão Geral
-- Fluxo de login em 2 etapas: senha válida → recebe `authorizationCode` por e-mail + `challengeToken` → conclui login → recebe `accessToken` (JWT) e `refreshToken` em cookie `HttpOnly`.
-- Renovação de sessão: usa `Authorization: Bearer <jwt>` + cookie `refreshToken` para obter novos tokens e atualizar o cookie com TTL consistente.
+- Autenticação de Dois Fatores - 2FA.
+- Renovação de sessão para obter novos tokens e atualizar o cookie com TTL consistente.
 - Autocadastro por e-mail com token de conclusão e política de senha segura.
 - Reset de senha com token enviado por e-mail, revogando sessões anteriores.
 - Proteção de endpoints de aplicação com JWT e limite de dispositivos ativos por usuário.
@@ -16,7 +16,6 @@ Um serviço de autenticação moderno e robusto com login em duas etapas (códig
 - OpenAPI/Swagger (`springdoc`)
 - PostgreSQL (produção) e H2 (testes)
 - Lombok
-- YAUAA (detecção de agente do usuário)
 
 ## Configuração
 Arquivo `src/main/resources/application.properties`:
@@ -83,16 +82,10 @@ curl -X POST http://localhost:8080/api/auth/logout \
 # Resposta: 204 e cookie de refresh é apagado
 ```
 
-## Dicas de Desenvolvimento
-- Testes: `mvn test`
-- Banco: em dev, você pode apontar para um Postgres local com `spring.jpa.hibernate.ddl-auto=update` para criar/atualizar tabelas automaticamente.
-- Segurança: não exponha `JWT_SECRET`. Tokens são emitidos com `HttpOnly`, `Secure` e `SameSite=Strict` no cookie de refresh.
-
 ## Estrutura
-- Aplicação: `src/main/java/com/sachetto/autenticacao/AutenticacaoApplication.java`
-- Controlador: `src/main/java/com/sachetto/autenticacao/controller/auth/AuthController.java`
+- Controlador: `src/main/java/com/sachetto/autenticacao/controller/*`
 - Serviços: `src/main/java/com/sachetto/autenticacao/service/auth/*`
 - Repositórios: `src/main/java/com/sachetto/autenticacao/repository/auth/*`
 - DTOs/Validações: `src/main/java/com/sachetto/autenticacao/dto/*`, `src/main/java/com/sachetto/autenticacao/validation/*`
 
-Bom código e boas autenticações!
+*************
