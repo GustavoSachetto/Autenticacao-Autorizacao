@@ -1,4 +1,5 @@
 # Autenticacao
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f5f5dc6e-b26b-4671-b919-23092b6f4d26" />
 
 Um serviço de autenticação moderno e robusto com login em duas etapas (código de autorização por e-mail + challenge token), emissão de `access token` (JWT) e `refresh token`, autocadastro, reset de senha e logout seguro.
 
